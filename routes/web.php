@@ -2,6 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\MembroController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\VisitanteController;
 
 Route::redirect('/', '/login');
 
@@ -23,9 +26,12 @@ Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
 
 Route::middleware('auth')->group(function () {
+    
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->name('dashboard');
 
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::resource('membros', MembroController::class);
 
+    Route::resource('visitantes', VisitanteController::class)
+        ->except(['show']);
 });

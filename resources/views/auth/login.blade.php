@@ -10,7 +10,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen bg-slate-100 flex items-center justify-center px-4">
+<body class="flex min-h-screen items-center justify-center bg-slate-100 px-3 py-4 sm:px-4">
 
     <div class="w-full max-w-md">
 
@@ -18,7 +18,7 @@
         <div class="bg-white rounded-xl shadow-lg overflow-hidden">
 
             <!-- Cabeçalho -->
-            <div class="px-8 pt-8 pb-6 text-center">
+            <div class="px-5 pb-6 pt-6 text-center sm:px-8 sm:pt-8">
 
                 <!-- Logo -->
                 <div class="flex justify-center mb-5">
@@ -54,7 +54,7 @@
 
 
             <!-- Formulário -->
-            <div class="px-8 pb-8">
+            <div class="px-5 pb-6 sm:px-8 sm:pb-8">
 
                 <!-- Mensagem de erro geral -->
                 @if ($errors->any())
