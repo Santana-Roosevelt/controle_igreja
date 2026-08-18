@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
+use App\Models\Membro;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 
 class Visitante extends Model
 {
@@ -24,6 +27,8 @@ class Visitante extends Model
         'status_acompanhamento',
         'decisao_cristo',
         'observacoes',
+        'membro_id',
+        'convertido_em',
     ];
 
     protected function casts(): array
@@ -32,6 +37,12 @@ class Visitante extends Model
             'data_nascimento' => 'date',
             'data_visita' => 'date',
             'decisao_cristo' => 'boolean',
+            'convertido_em' => 'datetime',
         ];
+    }
+
+    public function membro(): BelongsTo
+    {
+        return $this->belongsTo(Membro::class);
     }
 }

@@ -46,7 +46,7 @@ class MembroController extends Controller
         $dados = $request->validate([
             'nome_completo' => ['required', 'string', 'max:255'],
             'data_nascimento' => ['required', 'date'],
-            'email' => ['required', 'email', 'max:255', 'unique:membros,email'],
+            'email' => ['required', 'email', 'max:255'],
             'telefone' => ['required', 'string', 'max:30'],
             'data_batismo' => ['nullable', 'date'],
             'status' => [
@@ -106,12 +106,7 @@ class MembroController extends Controller
             'nome_completo' => ['required', 'string', 'max:255'],
             'data_nascimento' => ['required', 'date'],
 
-            'email' => [
-                'required',
-                'email',
-                'max:255',
-                Rule::unique('membros', 'email')->ignore($membro->id),
-            ],
+            'email' => ['required', 'email', 'max:255'],
 
             'telefone' => ['required', 'string', 'max:30'],
             'data_batismo' => ['nullable', 'date'],

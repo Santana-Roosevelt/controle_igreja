@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Membro;
+use Illuminate\Support\Facades\DB;
 use App\Models\Visitante;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -246,4 +248,75 @@ class VisitanteController extends Controller
             ->route('visitantes.index')
             ->with('success', 'Visitante excluído com sucesso.');
     }
+
+    public function show(Visitante $visitante)
+    {
+        return view('visitantes.show', compact('visitante'));
+    }
+
+    public function tornarMembro(Visitante $visitante)
+{
+    if ($visitante->membro_id) {
+        return back()->with(
+            'error',
+            'Este visitante já foi convertido em membro.'
+        );
+    }
+
+    if (!$visitante->email) {
+        return back()->with(
+            'error',
+            'Informe o e-mail do visitante antes de torná-lo membro.'
+        );
+    }
+
+    if (!$visitante->data_nascimento) {
+        return back()->with(
+            'error',
+            'Informe a data de nascimento antes de torná-lo membro.'
+        );
+    }
+
+    $membroJaExiste = Membro::query()
+        ->where('email', $visitante->email)
+        ->where('nome_completo', $visitante->nome_completo)
+        ->whereDate('data_nascimento', $visitante->data_nascimento)
+        ->exists();
+
+    if ($membroJaExiste) {
+        return back()->with(
+            'error',
+            'Já existe um membro cadastrado com estes dados.'
+        );
+    }
+
+    DB::transaction(function () use ($visitante) {
+
+        $membro = Membro::create([
+            'nome_completo' => $visitante->nome_completo,
+            'data_nascimento' => $visitante->data_nascimento,
+            'email' => $visitante->email,
+            'telefone' => $visitante->telefone,
+
+            'sexo' => $visitante->sexo,
+            'estado_civil' => $visitante->estado_civil,
+            'bairro' => $visitante->bairro,
+
+            'status' => 'ativo',
+        ]);
+
+        $visitante->update([
+            'membro_id' => $membro->id,
+            'convertido_em' => now(),
+            'status_acompanhamento' => 'finalizado',
+        ]);
+    });
+
+    return redirect()
+        ->route('visitantes.show', $visitante)
+        ->with(
+            'success',
+            'Visitante convertido em membro com sucesso.'
+        );
+}
 }

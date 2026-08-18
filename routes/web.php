@@ -26,12 +26,17 @@ Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
 
 Route::middleware('auth')->group(function () {
-    
+
     Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->name('dashboard');
+        ->name('dashboard');
 
     Route::resource('membros', MembroController::class);
 
-    Route::resource('visitantes', VisitanteController::class)
-        ->except(['show']);
+    // Transformar visitante em membro
+    Route::post(
+        '/visitantes/{visitante}/tornar-membro',
+        [VisitanteController::class, 'tornarMembro']
+    )->name('visitantes.tornar-membro');
+
+    Route::resource('visitantes', VisitanteController::class);
 });
